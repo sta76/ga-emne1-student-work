@@ -1,0 +1,10 @@
+ALTER TABLE rooms
+ADD COLUMN capacity INT NOT NULL 1;
+
+ALTER TABLE rooms
+    MODIFY COLUMN capacity INT NOT NULL 10;
+
+ALTER TABLE rooms
+    DROP COLUMN capacity;
+
+DROP TABLE rooms;

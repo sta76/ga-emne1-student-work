@@ -5,7 +5,7 @@
 # else:
 #     print("Flask is ready!")
 
-from flask import Flask, render_template
+from flask import Flask
 from flask import render_template
 from flask import request
 from mysql.connector import Error

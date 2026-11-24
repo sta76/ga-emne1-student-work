@@ -1,31 +1,42 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>Lesson 12: World exploring</title>
+  <meta charset="utf-8">
+  <title>World explorer</title>
+  <style>
+    li{
+      margin-bottom: 10px;
+    }
+    li form{
+      display:inline;
+      margin-left: 12px
+    }
+  </style>
 </head>
 <body>
 <form action="/cities" method="get">
-    <label for="country">
-        Country code
-    </label>
-    <input id="country"
-        name="country"
-        value="{{ code }}"
-        maxlength="3" required>
-    <button type="submit">Search</button>
+  <label for="country">
+    Country code
+  </label>
+  <input id="country"
+         name="country"
+         value="{{ code }}"
+         maxlength="3" required>
+  <button type="submit">Search</button>
 </form>
-
-<title>Lesson 12: City exploring</title>
 
 <h1>Cities in {{ code }}</h1>
 <ul>
-{% for name, population in rows %}
-<li>
-    {{ name }}: {{ population }}
-</li>
-    {% else %}
-<li>No cities found.</li>
+{% for name, district, population, id in rows %}
+  <li>
+    {{ name }}: {{district}}: {{ population }}:  ID:{{id}}
+   <form method="get" action="/city/{{id}}">
+    <button type="submit">Edit</button>
+  </form>
+  </li>
+
+{% else %}
+  <li>No cities found.</li>
 {% endfor %}
 </ul>
 <a href="/">Home</a>
